@@ -1,65 +1,148 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
+import Timeline from "@/components/Timeline";
+import { SEERAH_EVENTS, ERAS, getUniqueLocationCount } from "@/data/seerah-events";
+import { toArabicNumerals } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+const MapView = dynamic(() => import("@/components/MapView"), {
+  ssr: false,
+  loading: () => (
+    <div
+      className="w-full h-full flex items-center justify-center"
+      style={{ background: "#0A0A0F" }}
+      role="status"
+      aria-label="جاري تحميل الخريطة"
+    >
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-8 h-8 border-2 border-heritage-400 border-t-transparent rounded-full animate-spin" />
+        <p className="text-heritage-500 text-sm font-arabic">جاري تحميل الخريطة…</p>
+      </div>
+    </div>
+  ),
+});
+
+export default function HomePage() {
+  const reducedMotion = useReducedMotion();
+  const eventCount = SEERAH_EVENTS.length;
+  const locationCount = getUniqueLocationCount();
+
+  const fadeUp = (delay: number) =>
+    reducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay },
+        };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <section
+        id="hero"
+        className="relative flex flex-col items-center justify-center text-center px-6 pt-20 pb-28 overflow-hidden min-h-[85vh]"
+      >
+        <div
+          className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%)",
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+        <div
+          className="absolute bottom-[-150px] left-[-100px] w-[500px] h-[500px] rounded-full pointer-events-none"
+          style={{
+            background: "radial-gradient(circle, rgba(45,212,168,0.04) 0%, transparent 65%)",
+          }}
+        />
+
+        <motion.p {...fadeUp(0.1)} className="font-arabic text-heritage-400 text-xl md:text-2xl mb-5">
+          بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+        </motion.p>
+
+        <motion.h1
+          {...(reducedMotion
+            ? {}
+            : {
+                initial: { opacity: 0, y: 30 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.8, delay: 0.25 },
+              })}
+          className="font-arabic text-5xl md:text-7xl font-extrabold text-gradient-gold mb-5 leading-tight max-w-4xl"
+        >
+          السيرة النبوية الشريفة
+        </motion.h1>
+
+        <motion.p
+          {...fadeUp(0.4)}
+          className="text-heritage-400 text-base md:text-lg max-w-xl mb-10 leading-relaxed"
+        >
+          رحلة تفاعلية غامرة في حياة النبي محمد ﷺ.
+          مرّر في الأحداث والخريطة تتحرك تلقائيًا إلى كل موقع تاريخي.
+        </motion.p>
+
+        <motion.div {...fadeUp(0.55)}>
+          <a href="#seerah" className="btn-primary text-base">
+            <span aria-hidden="true">☪</span> ابدأ الرحلة
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </motion.div>
+
+        <motion.div
+          {...fadeUp(0.7)}
+          className="flex items-center gap-10 mt-16 flex-wrap justify-center"
+        >
+          <Stat value={toArabicNumerals(23)} label="سنة من الوحي" />
+          <Stat value={toArabicNumerals(eventCount)} label="حدثًا رئيسيًا" />
+          <Stat value={toArabicNumerals(ERAS.length)} label="عصور تاريخية" />
+          <Stat value={`+${toArabicNumerals(locationCount)}`} label="موقع على الخريطة" />
+        </motion.div>
+
+        {!reducedMotion && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 1.2 }}
+            className="absolute bottom-8"
+            aria-hidden="true"
           >
-            Documentation
-          </a>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="text-heritage-500 text-2xl"
+            >
+              ↓
+            </motion.div>
+          </motion.div>
+        )}
+      </section>
+
+      <section id="seerah" className="relative">
+        <div
+          className="h-px w-full"
+          style={{
+            background: "linear-gradient(to left, transparent, #C9A84C40, transparent)",
+          }}
+        />
+
+        <div className="seerah-experience">
+          <div className="map-column">
+            <MapView />
+          </div>
+          <div className="timeline-column">
+            <Timeline />
+          </div>
         </div>
-      </main>
+      </section>
+    </>
+  );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="text-center">
+      <p className="text-2xl md:text-3xl font-arabic font-bold text-heritage-300">{value}</p>
+      <p className="text-heritage-600 text-xs mt-1">{label}</p>
     </div>
   );
 }

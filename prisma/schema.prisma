@@ -1,0 +1,91 @@
+// prisma/schema.prisma
+// مخطط قاعدة البيانات — مركّز على السرد القصصي للسيرة
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── العصور التاريخية ────────────────────────────────
+
+model Era {
+  id        String   @id @default(cuid())
+  nameAr    String   // مثل: "العهد المكي"
+  color     String   // لون سداسي للعصر
+  sortOrder Int      // للترتيب
+
+  events    Event[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+// ─── الأحداث ────────────────────────────────────────
+
+model Event {
+  id            String        @id @default(cuid())
+  era           Era           @relation(fields: [eraId], references: [id])
+  eraId         String
+
+  titleAr       String
+  descriptionAr String        @db.Text
+
+  dateHijri     String        // مثل: "١٧ رمضان، ٢ هـ"
+  dateCE        String        // مثل: "٦٢٤ م"
+  sortOrder     Int
+
+  category      EventCategory
+  importance    Int           @default(3) // ١-٥
+
+  location      Location?     @relation(fields: [locationId], references: [id])
+  locationId    String?
+
+  sources       Source[]
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([eraId, sortOrder])
+}
+
+enum EventCategory {
+  REVELATION
+  BATTLE
+  MIGRATION
+  TREATY
+  SOCIAL
+  MIRACLE
+  OTHER
+}
+
+// ─── المواقع الجغرافية ──────────────────────────────
+
+model Location {
+  id        String  @id @default(cuid())
+  nameAr    String
+  latitude  Float
+  longitude Float
+
+  events    Event[]
+
+  createdAt DateTime @default(now())
+}
+
+// ─── المصادر والمراجع ───────────────────────────────
+
+model Source {
+  id        String  @id @default(cuid())
+  titleAr   String
+  author    String
+  reference String  // مثل: "صحيح البخاري، حديث رقم ٣٩٥٢"
+
+  events    Event[]
+
+  createdAt DateTime @default(now())
+}

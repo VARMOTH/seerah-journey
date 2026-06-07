@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# التراث الإسلامي — السيرة النبوية التفاعلية
 
-## Getting Started
+تجربة ويب تفاعلية باللغة العربية (RTL) لاستكشاف السيرة النبوية الشريفة من خلال جدول زمني متزامن مع خريطة تاريخية.
 
-First, run the development server:
+## المميزات
+
+- **جدول زمني تفاعلي** — ١٨ حدثًا رئيسيًا عبر ٣ عصور تاريخية
+- **خريطة متزامنة** — تتحرك تلقائيًا مع التمرير وتعرض مسارات الهجرة
+- **بحث وتصفية** — حسب العنوان، الوصف، العصر، أو التصنيف
+- **مشاركة الأحداث** — روابط مباشرة مثل `/?event=hijrah`
+- **مصادر موثقة** — مراجع من صحيح البخاري وابن هشام وغيرها
+- **إمكانية الوصول** — دعم لوحة المفاتيح وتقليل الحركة
+
+## التقنيات
+
+- Next.js 16 (App Router)
+- React 19 + TypeScript
+- Tailwind CSS v4
+- Zustand (إدارة الحالة)
+- Framer Motion (الحركات)
+- Leaflet (الخريطة)
+
+## التشغيل
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+افتح [http://localhost:3000](http://localhost:3000) في المتصفح.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## البناء للإنتاج
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## هيكل المشروع
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/           # الصفحات والتنسيق العام
+├── components/    # المكوّنات (Timeline, MapView, …)
+├── data/          # بيانات الأحداث الثابتة
+├── hooks/         # خطافات React مخصصة
+├── lib/           # أدوات مساعدة
+└── store/         # حالة Zustand
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## إضافة حدث جديد
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+أضف كائنًا جديدًا في `src/data/seerah-events.ts` ضمن مصفوفة `SEERAH_EVENTS` مع الإحداثيات `lat`/`lng` لعرضه على الخريطة.
 
-## Deploy on Vercel
+## الترخيص
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+مشروع خاص — صُنع لخدمة الأمة.
